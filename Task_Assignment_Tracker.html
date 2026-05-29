@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Assignment & Tracking Matrix</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #ffffff;
+            max-width: 1000px;
+            width: 100%;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #0078D4;
+            padding-bottom: 10px;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .header-flex h3 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95em;
+            text-align: center;
+        }
+        tr:nth-child(even) { background-color: #fafbfc; }
+        tr:hover { background-color: #f1f5f9; }
+        
+        .task-name {
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .form-input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            margin-top: 25px;
+        }
+        .btn:hover { background-color: #005a9e; }
+        
+        .btn-small {
+            background-color: #f3f4f6;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-small:hover { background-color: #e5e7eb; }
+        .btn-add { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .btn-add:hover { background-color: #bae6fd; }
+        .btn-remove { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; margin-left: 5px; }
+        .btn-remove:hover { background-color: #fecaca; }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+        
+        .notice {
+            background-color: #eef7ff;
+            border-left: 4px solid #0078D4;
+            padding: 10px 15px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #333;
+        }
+        .legend {
+            font-size: 12px;
+            color: #d93025;
+            font-style: italic;
+            text-align: center;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Task Assignment & Tracking Matrix</h2>
+    
+    <div class="notice">
+        <strong>Note:</strong> Update assignments and statuses. Add or remove "Section" rows dynamically as needed for your specific study. Click "Download Outlook Draft" to generate a formatted email.
+    </div>
+
+    <div class="header-flex">
+        <h3>Study Components</h3>
+        <button type="button" class="btn-small btn-add" onclick="addSectionRow()">+ Add Section</button>
+    </div>
+
+    <table id="trackerTable">
+        <thead>
+            <tr>
+                <th style="width: 30%;">Part of study</th>
+                <th style="width: 25%;">Assigned to</th>
+                <th style="width: 20%;">Status</th>
+                <th style="width: 25%;">Any Comments</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <tr>
+                <td class="task-name">Q're Review & Initial Estimate (Flow)</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">Queries</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">QA Headsup</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">Screener</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">Quotas (based on qnre requirements)</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+        </tbody>
+        
+        <tbody id="dynamicSectionsBody">
+            <tr>
+                <td class="task-name" style="display:flex; justify-content:space-between; align-items:center; border:none; border-bottom: 1px solid transparent;">
+                    <input type="text" class="form-input section-name" value="[Section 1]" style="font-weight:bold; width: 70%;">
+                    <button type="button" class="btn-small btn-remove" onclick="removeRow(this)">X</button>
+                </td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+        </tbody>
+
+        <tbody>
+            <tr>
+                <td class="task-name">Mobile Testing</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">Multi Country - TRNS variables</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">Script QC</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">IQA delivery / sign off</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="Pending">Pending</option><option value="Delivered">Delivered</option><option value="Sign off">Sign off</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">DV delivery / sign off</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="Pending">Pending</option><option value="Delivered">Delivered</option><option value="Sign off">Sign off</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+            <tr>
+                <td class="task-name">End links</td>
+                <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+                <td>
+                    <select class="form-input status-select">
+                        <option value="Pending">Pending</option><option value="Delivered">Delivered</option><option value="Sign off">Sign off</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="legend">*NS - Not Started | WIP - Work in Progress | NA - Not Applicable</div>
+
+    <button class="btn" onclick="generateEmailDraft()">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+        Download Outlook Draft
+    </button>
+</div>
+
+<script>
+    let sectionCount = 1;
+
+    function addSectionRow() {
+        sectionCount++;
+        const tbody = document.getElementById('dynamicSectionsBody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td class="task-name" style="display:flex; justify-content:space-between; align-items:center; border:none; border-bottom: 1px solid transparent;">
+                <input type="text" class="form-input section-name" value="[Section ${sectionCount}]" style="font-weight:bold; width: 70%;">
+                <button type="button" class="btn-small btn-remove" onclick="removeRow(this)">X</button>
+            </td>
+            <td><input type="text" class="form-input assigned-to" placeholder="[Name]"></td>
+            <td>
+                <select class="form-input status-select">
+                    <option value="NS">NS</option><option value="WIP">WIP</option><option value="DONE">DONE</option><option value="NA">NA</option>
+                </select>
+            </td>
+            <td><input type="text" class="form-input row-comments" placeholder="Comments..."></td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    function removeRow(btn) {
+        const row = btn.closest('tr');
+        row.remove();
+    }
+
+    function generateEmailDraft() {
+        const tblStyle = "border-collapse: collapse; font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; width: 100%; border: 1px solid #000080; margin-bottom: 12px;";
+        const thStyle = "background-color: #000080; color: white; font-weight: bold; text-align: center;";
+        const tdStyle = "border: 1px solid #e0e0e0; padding: 6px 10px;";
+        
+        let tableRowsHtml = "";
+        
+        // Loop through ALL rows in the table across all tbodies
+        const allRows = document.querySelectorAll('#trackerTable tbody tr');
+        
+        allRows.forEach(row => {
+            // Extract Task Name (Check if it's a dynamic section input or standard text)
+            let taskName = "";
+            const sectionInput = row.querySelector('.section-name');
+            if (sectionInput) {
+                taskName = sectionInput.value;
+            } else {
+                taskName = row.cells[0].innerText;
+            }
+
+            const assignedTo = row.querySelector('.assigned-to').value || "-";
+            const status = row.querySelector('.status-select').value;
+            const comments = row.querySelector('.row-comments').value || "";
+
+            // Dynamic background color based on status for better visibility in email
+            let statusColor = "#ffffff";
+            if (status === "DONE" || status === "Sign off" || status === "Delivered") statusColor = "#e6ffe6";
+            if (status === "WIP") statusColor = "#fff9e6";
+            if (status === "NS" || status === "Pending") statusColor = "#ffe6e6";
+            if (status === "NA") statusColor = "#f2f2f2";
+
+            tableRowsHtml += `
+                <tr>
+                    <td style="${tdStyle} font-weight: bold;">${taskName}</td>
+                    <td style="${tdStyle} text-align: center;">${assignedTo}</td>
+                    <td style="${tdStyle} text-align: center; background-color: ${statusColor}; font-weight: 600;">${status}</td>
+                    <td style="${tdStyle}">${comments}</td>
+                </tr>
+            `;
+        });
+
+        let fullTableHtml = `
+            <table border="1" cellpadding="6" cellspacing="0" style="${tblStyle}">
+                <thead>
+                    <tr>
+                        <th style="${thStyle} width: 30%;">Part of study</th>
+                        <th style="${thStyle} width: 25%;">Assigned to</th>
+                        <th style="${thStyle} width: 20%;">Status</th>
+                        <th style="${thStyle} width: 25%;">Any Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${tableRowsHtml}
+                </tbody>
+            </table>
+            <p style="font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 11px; color: #d93025; font-style: italic; text-align: center; margin-top: -5px;">
+                *NS - Not Started | WIP - Work in Progress | NA - Not Applicable
+            </p>
+        `;
+
+        // --- Compile Full Body ---
+        let fullHtmlBody = `
+            <html>
+            <body style="font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #333; margin: 0; padding: 0;">
+                <p style="margin-bottom: 12px;">Hi Team,<br>Please find the updated Task Assignment and Tracking status below:</p>
+                ${fullTableHtml}
+                <p style="margin-top: 15px;">Please let me know if you have any questions.</p>
+                <p>Thanks.</p>
+            </body>
+            </html>
+        `;
+
+        // --- Download EML ---
+        let emlContent = 
+            "To: \n" +
+            "Subject: Task Assignment & Tracking Status\n" +
+            "X-Unsent: 1\n" +
+            "Content-Type: text/html; charset=utf-8\n\n" +
+            fullHtmlBody;
+
+        const blob = new Blob([emlContent], { type: 'message/rfc822' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Task_Tracking_Update.eml";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

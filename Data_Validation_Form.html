@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Validation (DV/DP) Request</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 100%;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #0078D4;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin: 30px 0 10px 0;
+            font-size: 1.2em;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .header-flex h3 {
+            margin: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        /* Grid Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        .form-input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        tr:nth-child(even) { background-color: #fafbfc; }
+        tr:hover { background-color: #f1f5f9; }
+        
+        .notes-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+        .btn:hover { background-color: #005a9e; }
+        
+        .btn-small {
+            background-color: #f3f4f6;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-small:hover { background-color: #e5e7eb; }
+        .btn-add { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .btn-add:hover { background-color: #bae6fd; }
+        .btn-remove { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; margin-left: 5px; }
+        .btn-remove:hover { background-color: #fecaca; }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+        
+        .notice {
+            background-color: #eef7ff;
+            border-left: 4px solid #0078D4;
+            padding: 10px 15px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Data Validation (DV/DP) Request</h2>
+    
+    <div class="notice">
+        <strong>Note:</strong> Fill out the form below. Clicking "Download Outlook Draft" will compile this data into a structured email for the DP team.
+    </div>
+
+    <h3>Data Information</h3>
+    <div class="form-grid">
+        <div class="form-group" style="grid-column: span 2;">
+            <label>Project Name / Folder Name</label>
+            <input type="text" id="projName" class="form-input" placeholder="Enter project name">
+        </div>
+        <div class="form-group">
+            <label>Ques Version No.</label>
+            <input type="text" id="quesVersion" class="form-input" placeholder="e.g., v1.2">
+        </div>
+        <div class="form-group">
+            <label>Type of Data</label>
+            <select id="dataType" class="form-input">
+                <option value="">Select...</option>
+                <option value="RDG Data">RDG Data</option>
+                <option value="Manual Data">Manual Data</option>
+                <option value="Live Data">Live Data</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Platform</label>
+            <select id="platform" class="form-input">
+                <option value="">Select...</option>
+                <option value="Dimensions">Dimensions</option>
+                <option value="Decipher">Decipher</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Portal Path</label>
+            <input type="text" id="portalPath" class="form-input" placeholder="Enter path...">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+            <label>Any changes other than qnre related compared to previous data?</label>
+            <textarea id="changesDetails" class="notes-input" style="min-height: 50px;" placeholder="Describe changes here..."></textarea>
+        </div>
+    </div>
+
+    <div class="header-flex">
+        <h3>Attribution Matrix</h3>
+        <button type="button" class="btn-small btn-add" onclick="addAttributionRow()">+ Add Row</button>
+    </div>
+    <table id="attributionTable">
+        <thead>
+            <tr>
+                <th style="width: 40%;">Attribution</th>
+                <th style="width: 45%;">Sections</th>
+                <th style="width: 15%; text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text" class="form-input attr-name" placeholder="Attribution..."></td>
+                <td><input type="text" class="form-input attr-sections" placeholder="Sections..."></td>
+                <td style="text-align: center;">
+                    <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'attributionTable')">Remove</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Points to Note</h3>
+    <textarea id="pointsToNote" class="notes-input" placeholder="Enter any additional points to note..."></textarea>
+
+    <button class="btn" onclick="generateEmailDraft()">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+        Download Outlook Draft
+    </button>
+</div>
+
+<script>
+    function removeRow(btn, tableId) {
+        const tbody = document.querySelector(`#${tableId} tbody`);
+        if (tbody.children.length > 1) {
+            btn.closest('tr').remove();
+        } else {
+            alert("You must leave at least one row.");
+        }
+    }
+
+    function addAttributionRow() {
+        const tbody = document.querySelector('#attributionTable tbody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td><input type="text" class="form-input attr-name" placeholder="Attribution..."></td>
+            <td><input type="text" class="form-input attr-sections" placeholder="Sections..."></td>
+            <td style="text-align: center;">
+                <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'attributionTable')">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    function generateEmailDraft() {
+        // Shared compact table styling matching QA form
+        const tblStyle = "border-collapse: collapse; font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; width: 100%; border: 1px solid #000080; margin-bottom: 12px;";
+        const thStyle = "background-color: #000080; color: white; font-weight: bold; text-align: left;";
+        const thSubStyle = "background-color: #e6e6e6; font-weight: bold; text-align: left; color: #000080;";
+
+        // --- 1. Compact Data Info ---
+        const pName = document.getElementById('projName').value || "N/A";
+        const dVer = document.getElementById('quesVersion').value || "N/A";
+        const dType = document.getElementById('dataType').value || "N/A";
+        const dPlat = document.getElementById('platform').value || "N/A";
+        const dPath = document.getElementById('portalPath').value || "N/A";
+        const dChanges = document.getElementById('changesDetails').value || "None";
+
+        let dataHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <tbody>
+                    <tr>
+                        <td style="${thStyle} width: 25%;">Project / Folder Name</td>
+                        <td colspan="3" style="width: 75%;">${pName}</td>
+                    </tr>
+                    <tr>
+                        <td style="${thSubStyle} width: 25%;">Ques Version No:</td>
+                        <td style="width: 25%;">${dVer}</td>
+                        <td style="${thSubStyle} width: 25%;">Type of Data:</td>
+                        <td style="width: 25%;">${dType}</td>
+                    </tr>
+                    <tr>
+                        <td style="${thSubStyle}">Platform:</td>
+                        <td>${dPlat}</td>
+                        <td style="${thSubStyle}">Portal Path:</td>
+                        <td>${dPath}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="${thStyle}">Any changes other than qnre related compared to previous data?</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" style="padding: 8px; white-space: pre-wrap;">${dChanges}</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
+        // --- 2. Compact Attribution ---
+        let attrRows = "";
+        document.querySelectorAll('#attributionTable tbody tr').forEach(row => {
+            let name = row.querySelector('.attr-name').value || "&nbsp;";
+            let section = row.querySelector('.attr-sections').value || "&nbsp;";
+            attrRows += `
+                <tr>
+                    <td style="width: 40%; font-weight:bold;">${name}</td>
+                    <td style="width: 60%;">${section}</td>
+                </tr>
+            `;
+        });
+
+        let attrHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead>
+                    <tr>
+                        <th style="${thStyle} width: 40%;">Attribution</th>
+                        <th style="${thStyle} width: 60%;">Sections</th>
+                    </tr>
+                </thead>
+                <tbody>${attrRows}</tbody>
+            </table>
+        `;
+
+        // --- 3. Compact Notes ---
+        const notes = document.getElementById('pointsToNote').value;
+        let notesHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead><tr><th style="${thStyle}">Points to Note</th></tr></thead>
+                <tbody><tr><td style="padding: 8px; white-space: pre-wrap;">${notes || "None."}</td></tr></tbody>
+            </table>
+        `;
+
+        // --- Compile Full Body ---
+        let fullHtmlBody = `
+            <html>
+            <body style="font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #333; margin: 0; padding: 0;">
+                <p style="margin-bottom: 8px;">Hi DP Team,<br>Please find the data details below:</p>
+                ${dataHtml}
+                ${attrHtml}
+                ${notesHtml}
+                <p style="margin-top: 8px;">Thanks.</p>
+            </body>
+            </html>
+        `;
+
+        // --- Download EML ---
+        let subject = `Data Validation Request: ${pName !== "N/A" ? pName : ""} ${dVer !== "N/A" ? `(v${dVer})` : ""}`;
+        let emlContent = 
+            "To: \n" +
+            "Subject: " + subject + "\n" +
+            "X-Unsent: 1\n" +
+            "Content-Type: text/html; charset=utf-8\n\n" +
+            fullHtmlBody;
+
+        const blob = new Blob([emlContent], { type: 'message/rfc822' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Data_Validation_Request.eml";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

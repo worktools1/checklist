@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations Dashboard</title>
+    <style>
+        /* Minimalist, Apple-inspired UI Reset and Base Styles */
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #007aff;
+            --accent-green: #34c759;
+            --accent-purple: #af52de;
+            --accent-orange: #ff9500;
+            --accent-gray: #d1d1d6;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 16px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        /* Main Dashboard Layout */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 40px;
+            flex-grow: 1; /* Pushes footer to bottom */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .dashboard-header {
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.8px;
+        }
+
+        .dashboard-header p {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        /* Card Grid System */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* Individual Cards */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.06), 0 4px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        .icon-blue { background-color: var(--accent-blue); }
+        .icon-green { background-color: var(--accent-green); }
+        .icon-purple { background-color: var(--accent-purple); }
+        .icon-orange { background-color: var(--accent-orange); }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.4px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            margin-top: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .card-footer svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        /* Dashboard Footer */
+        .dashboard-footer-bottom {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .dashboard-footer-bottom a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .dashboard-footer-bottom a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h1>Workspace</h1>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <h2>Process Checklists & Forms</h2>
+            <p>Centralized access to study setup, delivery, and quality assurance tools.</p>
+        </header>
+
+        <div class="card-grid">
+
+            <!-- 1. Active Card: Task Assignment Tracker -->
+            <a href="Task_Assignment_Tracker.html" class="card" target="_blank">
+                <div class="card-icon icon-blue" style="background-color: #5856d6;">
+                    <!-- List/Task Icon -->
+                    <svg viewBox="0 0 24 24"><path d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z"/></svg>
+                </div>
+                <h3>Task Assignment & Tracking</h3>
+                <p>Assign sections and track the progress of survey flow, queries, quotas, QA, and sign-offs.</p>
+                <div class="card-footer">
+                    Open Tracker
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </div>
+            </a>
+            
+            <!-- 2. Active Card: Study Delivery Checklist -->
+            <a href="Study_Delivery_Checklist.html" class="card" target="_blank">
+                <div class="card-icon icon-blue">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                </div>
+                <h3>Study Delivery Readiness</h3>
+                <p>End-to-end checklist for configuring the live server, applying vendors, and establishing quotas.</p>
+                <div class="card-footer">
+                    Open Checklist
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </div>
+            </a>
+			
+            <!-- 3. Active Card: Project Handover (QA) -->
+            <a href="Project_Handover_Form.html" class="card" target="_blank">
+                <div class="card-icon icon-orange">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+                </div>
+                <h3>Project Handover (QA)</h3>
+                <p>Submit programmed survey details, testing links, files, and attribution matrix to the QA team.</p>
+                <div class="card-footer">
+                    Open Form
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </div>
+            </a>
+
+
+            <!-- 4. Active Card: Data Validation (DV/DP) -->
+            <a href="Data_Validation_Form.html" class="card" target="_blank">
+                <div class="card-icon icon-purple">
+                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                </div>
+                <h3>Data Validation (DV/DP)</h3>
+                <p>Provide project info, database structure details, layout mapping, and export formatting instructions.</p>
+                <div class="card-footer">
+                    Open Form
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </div>
+            </a>
+			
+            <!-- 5. Active Card: Survey Launch Checklist -->
+            <a href="Survey_Launch_Checklist.html" class="card" target="_blank">
+                <div class="card-icon icon-green">
+                    <svg viewBox="0 0 24 24"><path d="M13.13 22.19L11.5 18.36C13.07 17.78 14.54 17 15.9 16.09L13.13 22.19ZM5.64 12.5L1.81 10.87L7.91 8.1C7 9.46 6.22 10.93 5.64 12.5ZM21.61 2.39C21.61 2.39 16.66 .269 9 5.36C5.79 7.5 3.39 10.71 2.16 14.28L5.47 15.65C6.88 11.23 10.02 7.53 14.35 6.13L15.72 9.44C12.15 10.67 8.94 13.07 6.8 16.28L8.17 19.59C11.59 18.18 14.49 15.6 16.4 12.44L19.71 13.81C18.48 17.38 15.27 20.59 12.06 22.73C17.15 27.81 21.61 2.39 21.61 2.39Z" /></svg>
+                </div>
+                <h3>Survey Launch</h3>
+                <p>Verify approvals, clear unsupported scripts, test sim data, and activate the live environment.</p>
+                <div class="card-footer">
+                    Open Checklist
+                    <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                </div>
+            </a>
+
+
+
+
+        </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="dashboard-footer-bottom">
+        For any updates, please reach out to <a href="mailto:priyank.chauhan@dentsu.com">Priyank</a>.
+    </footer>
+
+</body>
+</html>

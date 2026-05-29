@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Handover & QA Request</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #ffffff;
+            max-width: 1000px;
+            width: 100%;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #0078D4;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin: 30px 0 10px 0;
+            font-size: 1.2em;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        .header-flex h3 {
+            margin: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        /* Grid Form Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 30px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: #2c3e50;
+        }
+        .form-input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            margin-bottom: 25px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        tr:nth-child(even) { background-color: #fafbfc; }
+        tr:hover { background-color: #f1f5f9; }
+        .checkbox-cell { text-align: center; width: 5%; }
+        input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: #0078D4; }
+        
+        .notes-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+            margin-top: 20px;
+        }
+        .btn:hover { background-color: #005a9e; }
+        
+        .btn-small {
+            background-color: #f3f4f6;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-small:hover { background-color: #e5e7eb; }
+        .btn-add { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .btn-add:hover { background-color: #bae6fd; }
+        .btn-remove { background-color: #fee2e2; color: #991b1b; border-color: #fca5a5; margin-left: 5px; }
+        .btn-remove:hover { background-color: #fecaca; }
+        .btn svg { width: 20px; height: 20px; fill: currentColor; }
+        
+        .notice {
+            background-color: #eef7ff;
+            border-left: 4px solid #0078D4;
+            padding: 10px 15px;
+            margin-bottom: 25px;
+            font-size: 0.9em;
+            color: #333;
+        }
+        .help-text { font-size: 0.85em; color: #666; margin-top: -5px; margin-bottom: 15px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Project Handover & QA Request</h2>
+    
+    <div class="notice">
+        <strong>Note:</strong> Fill out the form below. Clicking "Download Outlook Draft" will compile all this data into a structured, compact email ready to send to the QA team.
+    </div>
+
+    <h3>Project Information</h3>
+    <div class="form-grid">
+        <div class="form-group">
+            <label>Project Name / Folder Name</label>
+            <input type="text" id="projName" class="form-input" placeholder="Enter project name">
+        </div>
+        <div class="form-group">
+            <label>Ques Version No.</label>
+            <input type="text" id="quesVersion" class="form-input" placeholder="e.g., v1.2">
+        </div>
+        <div class="form-group">
+            <label>Complexity</label>
+            <select id="projComplexity" class="form-input">
+                <option value="">Select...</option>
+                <option value="A - Low">A - Low</option>
+                <option value="B - Medium">B - Medium</option>
+                <option value="C - High">C - High</option>
+                <option value="D - Very High">D - Very High</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Type of Changes</label>
+            <select id="projChanges" class="form-input">
+                <option value="">Select...</option>
+                <option value="Fresh">Fresh</option>
+                <option value="Track Changes">Track Changes</option>
+            </select>
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+            <label>Copied Over from Study</label>
+            <input type="text" id="copiedStudy" class="form-input" placeholder="Study Name as per Decipher (if applicable)">
+        </div>
+    </div>
+
+    <div class="header-flex">
+        <h3>Survey Testing Links</h3>
+        <button type="button" class="btn-small btn-add" onclick="addLinkRow()">+ Add Link</button>
+    </div>
+    <p class="help-text">Note: Replace XXXX by any alphanumeric values or given test sample.</p>
+    <table id="linksTable">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Market / Country</th>
+                <th style="width: 60%;">URL</th>
+                <th style="width: 15%; text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text" class="form-input link-country" placeholder="e.g., Country 1"></td>
+                <td><input type="text" class="form-input link-url" placeholder="https://..."></td>
+                <td style="text-align: center;">
+                    <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'linksTable')">Remove</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Files & Checks Checklist</h3>
+    <table id="checksTable">
+        <thead>
+            <tr>
+                <th class="checkbox-cell">Done</th>
+                <th style="width: 30%;">Files / Checks</th>
+                <th style="width: 20%;">Attached/Check</th>
+                <th style="width: 45%;">Comments</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Project Questionnaire</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">PCF File (if applicable)</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Latest XML File</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Images (if applicable)</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Queries Sheet</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Multi-country links provided?</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Latest Quota File</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td style="font-weight: 600;">Other Files (e.g. Max Diff)</td>
+                <td>
+                    <select class="form-input check-status">
+                        <option value="Yes">Yes</option><option value="No">No</option><option value="NA" selected>NA</option>
+                    </select>
+                </td>
+                <td><input type="text" class="form-input check-comment" placeholder="Add comments if needed"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="header-flex">
+        <h3>Attribution Matrix</h3>
+        <button type="button" class="btn-small btn-add" onclick="addAttributionRow()">+ Add Row</button>
+    </div>
+    <table id="attributionTable">
+        <thead>
+            <tr>
+                <th style="width: 40%;">Attribution</th>
+                <th style="width: 45%;">Sections</th>
+                <th style="width: 15%; text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text" class="form-input attr-name" placeholder="Attribution..."></td>
+                <td><input type="text" class="form-input attr-sections" placeholder="Sections..."></td>
+                <td style="text-align: center;">
+                    <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'attributionTable')">Remove</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Points to Note</h3>
+    <textarea id="pointsToNote" class="notes-input" placeholder="Enter any additional points to note, caveats, or test instructions..."></textarea>
+
+    <button class="btn" onclick="generateEmailDraft()">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+        Download Outlook Draft
+    </button>
+</div>
+
+<script>
+    function removeRow(btn, tableId) {
+        const tbody = document.querySelector(`#${tableId} tbody`);
+        if (tbody.children.length > 1) {
+            btn.closest('tr').remove();
+        } else {
+            alert("You must leave at least one row.");
+        }
+    }
+
+    function addLinkRow() {
+        const tbody = document.querySelector('#linksTable tbody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td><input type="text" class="form-input link-country" placeholder="e.g., Country"></td>
+            <td><input type="text" class="form-input link-url" placeholder="https://..."></td>
+            <td style="text-align: center;">
+                <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'linksTable')">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    function addAttributionRow() {
+        const tbody = document.querySelector('#attributionTable tbody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td><input type="text" class="form-input attr-name" placeholder="Attribution..."></td>
+            <td><input type="text" class="form-input attr-sections" placeholder="Sections..."></td>
+            <td style="text-align: center;">
+                <button type="button" class="btn-small btn-remove" onclick="removeRow(this, 'attributionTable')">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    function generateEmailDraft() {
+        // Shared compact table styling
+        const tblStyle = "border-collapse: collapse; font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; width: 100%; border: 1px solid #000080; margin-bottom: 8px;";
+        const thStyle = "background-color: #000080; color: white; font-weight: bold; text-align: left;";
+        const thSubStyle = "background-color: #e6e6e6; font-weight: bold; text-align: left; color: #000080;";
+
+        // --- 1. Compact Project Info (Condensed to 3 Rows) ---
+        const pName = document.getElementById('projName').value || "N/A";
+        const pVer = document.getElementById('quesVersion').value || "N/A";
+        const pComp = document.getElementById('projComplexity').value || "N/A";
+        const pChange = document.getElementById('projChanges').value || "N/A";
+        const pCopied = document.getElementById('copiedStudy').value || "N/A";
+
+        let projectHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <tbody>
+                    <tr>
+                        <td style="${thStyle} width: 25%;">Project / Folder Name</td>
+                        <td colspan="3" style="width: 75%;">${pName}</td>
+                    </tr>
+                    <tr>
+                        <td style="${thSubStyle} width: 25%;">Version No:</td>
+                        <td style="width: 25%;">${pVer}</td>
+                        <td style="${thSubStyle} width: 25%;">Complexity:</td>
+                        <td style="width: 25%;">${pComp}</td>
+                    </tr>
+                    <tr>
+                        <td style="${thSubStyle}">Type of Changes:</td>
+                        <td>${pChange}</td>
+                        <td style="${thSubStyle}">Copied Over From:</td>
+                        <td>${pCopied}</td>
+                    </tr>
+                </tbody>
+            </table>
+        `;
+
+        // --- 2. Compact Links ---
+        let linksRows = "";
+        document.querySelectorAll('#linksTable tbody tr').forEach((row, index) => {
+            let country = row.querySelector('.link-country').value || `Link ${index + 1}`;
+            let url = row.querySelector('.link-url').value || "N/A";
+            linksRows += `
+                <tr>
+                    <td style="${thSubStyle} width: 25%;">${country}</td>
+                    <td style="width: 75%;"><a href="${url}">${url}</a></td>
+                </tr>
+            `;
+        });
+        
+        let linksHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead><tr><th colspan="2" style="${thStyle}">Survey Testing Links</th></tr></thead>
+                <tbody>${linksRows}</tbody>
+            </table>
+        `;
+
+        // --- 3. Compact Files & Checks ---
+        let checksRows = "";
+        document.querySelectorAll('#checksTable tbody tr').forEach(row => {
+            let isChecked = row.querySelector('.task-check').checked;
+            let checkIcon = isChecked ? '<span style="color: green;">&#10004;</span>' : '';
+            let item = row.cells[1].innerText;
+            let status = row.querySelector('.check-status').value;
+            let comment = row.querySelector('.check-comment').value;
+            
+            checksRows += `
+                <tr>
+                    <td style="text-align: center; width: 5%;">${checkIcon}</td>
+                    <td style="font-weight: bold; width: 35%;">${item}</td>
+                    <td style="text-align: center; width: 15%;">${status}</td>
+                    <td style="color: #555; width: 45%;">${comment}</td>
+                </tr>
+            `;
+        });
+
+        let checksHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead>
+                    <tr>
+                        <th style="${thStyle} width: 5%; text-align: center;">✓</th>
+                        <th style="${thStyle} width: 35%;">Files / Checks</th>
+                        <th style="${thStyle} width: 15%; text-align: center;">Status</th>
+                        <th style="${thStyle} width: 45%;">Comments</th>
+                    </tr>
+                </thead>
+                <tbody>${checksRows}</tbody>
+            </table>
+        `;
+
+        // --- 4. Compact Attribution ---
+        let attrRows = "";
+        document.querySelectorAll('#attributionTable tbody tr').forEach(row => {
+            let name = row.querySelector('.attr-name').value || "&nbsp;";
+            let section = row.querySelector('.attr-sections').value || "&nbsp;";
+            attrRows += `
+                <tr>
+                    <td style="width: 40%; font-weight:bold;">${name}</td>
+                    <td style="width: 60%;">${section}</td>
+                </tr>
+            `;
+        });
+
+        let attrHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead>
+                    <tr>
+                        <th style="${thStyle} width: 40%;">Attribution</th>
+                        <th style="${thStyle} width: 60%;">Sections</th>
+                    </tr>
+                </thead>
+                <tbody>${attrRows}</tbody>
+            </table>
+        `;
+
+        // --- 5. Compact Notes ---
+        const notes = document.getElementById('pointsToNote').value;
+        let notesHtml = `
+            <table border="1" cellpadding="4" cellspacing="0" style="${tblStyle}">
+                <thead><tr><th style="${thStyle}">Points to Note</th></tr></thead>
+                <tbody><tr><td style="padding: 8px; white-space: pre-wrap;">${notes || "None."}</td></tr></tbody>
+            </table>
+        `;
+
+        // --- Compile Full Body ---
+        let fullHtmlBody = `
+            <html>
+            <body style="font-family: Calibri, 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #333; margin: 0; padding: 0;">
+                <p style="margin-bottom: 8px;">Hi Team,<br>Please find the project handover details below:</p>
+                ${projectHtml}
+                ${linksHtml}
+                ${checksHtml}
+                ${attrHtml}
+                ${notesHtml}
+                <p style="margin-top: 8px;">Thanks.</p>
+            </body>
+            </html>
+        `;
+
+        // --- Download EML ---
+        let subject = `Project Handover: ${pName !== "N/A" ? pName : "New Study"}`;
+        let emlContent = 
+            "To: \n" +
+            "Subject: " + subject + "\n" +
+            "X-Unsent: 1\n" +
+            "Content-Type: text/html; charset=utf-8\n\n" +
+            fullHtmlBody;
+
+        const blob = new Blob([emlContent], { type: 'message/rfc822' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Project_Handover.eml";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

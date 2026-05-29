@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Launch Checklist</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f3f4f6;
+            color: #333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #ffffff;
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #0078D4;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 1.2em;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 25px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 14px 16px;
+            text-align: left;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fafbfc;
+        }
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+        .checkbox-cell {
+            text-align: center;
+            width: 5%;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #0078D4;
+        }
+        .task-title {
+            font-weight: 600;
+            color: #1a1a1a;
+            width: 25%;
+        }
+        .task-desc {
+            color: #555;
+            font-size: 0.95em;
+        }
+        .form-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .notes-section {
+            margin-bottom: 25px;
+            margin-top: 20px;
+        }
+        .notes-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn {
+            background-color: #0078D4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #005a9e;
+        }
+        .btn-small {
+            background-color: #f3f4f6;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-small:hover {
+            background-color: #e5e7eb;
+        }
+        .btn-add {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+        .btn-add:hover {
+            background-color: #bae6fd;
+        }
+        .btn-remove {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border-color: #fca5a5;
+            margin-left: 5px;
+        }
+        .btn-remove:hover {
+            background-color: #fecaca;
+        }
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .notice {
+            background-color: #eef7ff;
+            border-left: 4px solid #0078D4;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Survey Launch Checklist</h2>
+    
+    <div class="notice">
+        <strong>Note:</strong> Check the tasks, fill in the sign-off details (add as many rows as needed), and click the button below to download an Outlook draft (<code>.eml</code>) with beautifully formatted tables.
+    </div>
+
+    <!-- MAIN CHECKLIST TABLE -->
+    <table id="checklistTable">
+        <thead>
+            <tr>
+                <th class="checkbox-cell">Done</th>
+                <th>Task</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Launch Approval</td>
+                <td class="task-desc">Verify explicit consent/approval is received from the PM or Client to launch.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">QA Approval</td>
+                <td class="task-desc">Verify formal sign-off from the Quality Assurance (QA) team.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">DV/DP Approval</td>
+                <td class="task-desc">Verify formal sign-off from the Data Validation / Data Processing teams.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Feedback Completed</td>
+                <td class="task-desc">Confirm all feedback points raised during testing have been fully implemented.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Script Support Check</td>
+                <td class="task-desc">Check for "unsupported". If found, run "Generate srvyOELen" macro in NoteTab Light and update the "blkOELength" block.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Run Sim Data</td>
+                <td class="task-desc">Generate simulated data to verify server stability and response capturing.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Quota Verification</td>
+                <td class="task-desc">Check for null quota scenarios and ensure quotas are populating properly using sim data.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Launch</td>
+                <td class="task-desc">Activate the survey in the live production environment.</td>
+            </tr>
+            <tr>
+                <td class="checkbox-cell"><input type="checkbox" class="task-check"></td>
+                <td class="task-title">Confirmation Mail</td>
+                <td class="task-desc">Send the final launch confirmation email to all stakeholders.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SIGN-OFF DETAILS TABLE -->
+    <div class="header-flex">
+        <h3>Sign-Off Details</h3>
+        <button type="button" class="btn-small btn-add" onclick="addSignoffRow()">+ Add Sign-Off</button>
+    </div>
+    <table id="signoffTable">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Name</th>
+                <th style="width: 20%;">Vertical</th>
+                <th style="width: 25%;">Time</th>
+                <th style="width: 30%; text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="text" placeholder="Enter full name" class="form-input signoff-name"></td>
+                <td>
+                    <select class="form-input signoff-vertical">
+                        <option value="SP">SP</option>
+                        <option value="DV/DP">DV/DP</option>
+                        <option value="QA">QA</option>
+                    </select>
+                </td>
+                <td><input type="datetime-local" class="form-input signoff-time"></td>
+                <td style="text-align: center; white-space: nowrap;">
+                    <button type="button" class="btn-small" onclick="setCurrentTime(this)">Add Time</button>
+                    <button type="button" class="btn-small btn-remove" onclick="removeRow(this)">Remove</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- ADDITIONAL NOTES -->
+    <div class="notes-section">
+        <label for="additionalNotes" style="font-weight: 600; display: block; margin-bottom: 8px; color: #2c3e50;">Additional Notes for Team:</label>
+        <textarea id="additionalNotes" class="notes-input" placeholder="Mention any specific notes, deviations, or testing instructions here..."></textarea>
+    </div>
+
+    <!-- GENERATE BUTTON -->
+    <button class="btn" onclick="generateEmailDraft()">
+        <svg focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg>
+        Download Outlook Draft with Tables
+    </button>
+</div>
+
+<script>
+    // Dynamically add a new row to the Sign-Off table
+    function addSignoffRow() {
+        const tbody = document.querySelector('#signoffTable tbody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td><input type="text" placeholder="Enter full name" class="form-input signoff-name"></td>
+            <td>
+                <select class="form-input signoff-vertical">
+                    <option value="SP">SP</option>
+                    <option value="DV/DP">DV/DP</option>
+                    <option value="QA">QA</option>
+                </select>
+            </td>
+            <td><input type="datetime-local" class="form-input signoff-time"></td>
+            <td style="text-align: center; white-space: nowrap;">
+                <button type="button" class="btn-small" onclick="setCurrentTime(this)">Add Time</button>
+                <button type="button" class="btn-small btn-remove" onclick="removeRow(this)">Remove</button>
+            </td>
+        `;
+        tbody.appendChild(newRow);
+    }
+
+    // Remove a row from the Sign-Off table
+    function removeRow(btn) {
+        const tbody = document.querySelector('#signoffTable tbody');
+        if (tbody.children.length > 1) {
+            btn.closest('tr').remove();
+        } else {
+            alert("You must leave at least one sign-off row.");
+        }
+    }
+
+    // Populate the datetime-local input with current system time relative to the clicked button
+    function setCurrentTime(btn) {
+        const row = btn.closest('tr');
+        const timeInput = row.querySelector('.signoff-time');
+        
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        
+        timeInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    function generateEmailDraft() {
+        // 1. Gather Main Checklist Data
+        const checklistRows = document.querySelectorAll('#checklistTable tbody tr');
+        let emailTableHtml = `
+        <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; width: 100%; border: 1px solid #dddddd;">
+            <thead>
+                <tr style="background-color: #f8f9fa;">
+                    <th style="border: 1px solid #dddddd; text-align: center; width: 15%;">Status</th>
+                    <th style="border: 1px solid #dddddd; text-align: left; width: 30%;">Task</th>
+                    <th style="border: 1px solid #dddddd; text-align: left; width: 55%;">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+        `;
+        
+        checklistRows.forEach(row => {
+            let isChecked = row.querySelector('.task-check').checked;
+            let taskName = row.querySelector('.task-title').innerText;
+            let taskDesc = row.querySelector('.task-desc').innerText;
+            
+            let statusText = isChecked ? 
+                '<span style="color: green; font-weight: bold;">&#10004; Done</span>' : 
+                '<span style="color: #d97706; font-weight: bold;">&#8987; Pending</span>';
+                
+            let rowColor = isChecked ? '#f0fdf4' : '#ffffff';
+
+            emailTableHtml += `
+                <tr style="background-color: ${rowColor};">
+                    <td style="border: 1px solid #dddddd; text-align: center;">${statusText}</td>
+                    <td style="border: 1px solid #dddddd; font-weight: bold;">${taskName}</td>
+                    <td style="border: 1px solid #dddddd; color: #555;">${taskDesc}</td>
+                </tr>
+            `;
+        });
+        emailTableHtml += `</tbody></table>`;
+        
+        // 2. Gather Dynamic Sign-Off Data
+        const signoffRows = document.querySelectorAll('#signoffTable tbody tr');
+        let signoffTableRowsHtml = "";
+        
+        signoffRows.forEach(row => {
+            const name = row.querySelector('.signoff-name').value.trim() || "N/A";
+            const vertical = row.querySelector('.signoff-vertical').value;
+            const timeRaw = row.querySelector('.signoff-time').value;
+            
+            let timeStr = "N/A";
+            if (timeRaw) {
+                timeStr = new Date(timeRaw).toLocaleString();
+            }
+
+            signoffTableRowsHtml += `
+                <tr>
+                    <td style="border: 1px solid #dddddd;">${name}</td>
+                    <td style="border: 1px solid #dddddd;">${vertical}</td>
+                    <td style="border: 1px solid #dddddd;">${timeStr}</td>
+                </tr>
+            `;
+        });
+
+        let signoffTableHtml = `
+        <br>
+        <h3 style="font-family: 'Segoe UI', Arial, sans-serif; color: #2c3e50;">Sign-Off Details</h3>
+        <table border="1" cellpadding="10" cellspacing="0" style="border-collapse: collapse; font-family: 'Segoe UI', Arial, sans-serif; width: 100%; border: 1px solid #dddddd;">
+            <thead>
+                <tr style="background-color: #f8f9fa;">
+                    <th style="border: 1px solid #dddddd; text-align: left; width: 40%;">Name</th>
+                    <th style="border: 1px solid #dddddd; text-align: left; width: 20%;">Vertical</th>
+                    <th style="border: 1px solid #dddddd; text-align: left; width: 40%;">Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${signoffTableRowsHtml}
+            </tbody>
+        </table>
+        `;
+
+        // 3. Gather Notes Data
+        const notes = document.getElementById('additionalNotes').value;
+        let notesHtml = "";
+        if (notes.trim() !== "") {
+            let formattedNotes = notes.replace(/\n/g, "<br>");
+            notesHtml = `<br><h3 style="font-family: 'Segoe UI', Arial, sans-serif; color: #2c3e50;">Additional Notes:</h3>
+                         <div style="font-family: 'Segoe UI', Arial, sans-serif; padding: 10px; background-color: #f9f9f9; border-left: 4px solid #0078D4;">${formattedNotes}</div>`;
+        }
+
+        // 4. Construct the Full HTML Body
+        let fullHtmlBody = `
+            <html>
+            <body style="font-family: 'Segoe UI', Arial, sans-serif; color: #333;">
+                <p>Hi Team,</p>
+                <p>Here is the current status of the Survey Launch readiness:</p>
+                ${emailTableHtml}
+                ${signoffTableHtml}
+                ${notesHtml}
+                <p><br>Please let me know if you have any questions.</p>
+                <p>Thanks.</p>
+            </body>
+            </html>
+        `;
+
+        // 5. Construct the EML File Structure
+        let emlContent = 
+            "To: \n" +
+            "Subject: Survey Launch Status Update\n" +
+            "X-Unsent: 1\n" +
+            "Content-Type: text/html; charset=utf-8\n\n" +
+            fullHtmlBody;
+
+        // 6. Download the EML File
+        const blob = new Blob([emlContent], { type: 'message/rfc822' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Survey_Launch_Update.eml";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
